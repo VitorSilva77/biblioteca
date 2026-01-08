@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="painel-grid">
+        <table id="tabelaAcervo">
+            <thead>
+                <tr>
+                    <th>Exemplar</th>
+                    <th>Titulo</th>
+                    <th>Classificação</th>
+                    <th>Acervo</th>
+                    <th>Scan</th>
+                </tr>
+            </thead>
+            <tbody id="corpoTabela">
+                <!-- Linhas da tabela carregadas aqui dinamicamente -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="painel-input">
+        <h2>Acervo Biblioteca</h2>
+        <p>Bipe o Exemplar:</p>
+
+        <input type="text" id="inputCodigo"  class="input-box" placeholder="Digite o número do exemplar">
+        <div id="mensagemAcao" class="status-msg">
+            Carregando...
+        </div>
+    </div>
+</body>
+</html>
