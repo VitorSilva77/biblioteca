@@ -21,7 +21,7 @@ const db = mysql.createConnection({
     queueLimit: 0
 });
 
-//rotas
+
 app.get('/api/livros', (req, res) => {
     const sql = 'SELECT * FROM acervo';
     db.query(sql, (err, results) => {
@@ -47,6 +47,28 @@ app.post('/api/livros', (req, res) => {
         } else {
             res.status(404).json({ error: 'Exemplar não encontrado' });
         }
+    });
+});
+
+
+app.post('/api/livros/create', (req, res) => {
+    const { exemplar, titulo, transform_class, acervo } = req.body;
+
+    if (!exemplar || !titulo || !transform_class) {
+        return res.status(400).json({ error: 'Campos obrigatórios: Exemplar, Título e Classificação.' });
+    }
+
+    const sql = 'INSERT INTO acervo (exemplar, titulo, transform_class, classificacao, acervo, scan) VALUES (?, ?, ?, ?, ?, \'\')';
+    
+    db.query(sql, [exemplar, titulo, transform_class, transform_class, acervo], (err, results) => {
+        if (err) {
+            if (err.code === 'ER_DUP_ENTRY') {
+                return res.status(409).json({ error: 'Este número de exemplar já está cadastrado.' });
+            }
+            return res.status(500).json({ error: err.message });
+        }
+        
+        res.status(201).json({ sucesso: true, message: 'Exemplar criado com sucesso' });
     });
 });
 

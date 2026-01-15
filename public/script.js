@@ -7,6 +7,23 @@ async function carregarTabela() {
         const response = await fetch("/api/livros");
         const dados = await response.json();
 
+        dados.sort((a, b) => {
+            const cduA = a.transform_class ? String(a.transform_class).trim() : "";
+            const cduB = b.transform_class ? String(b.transform_class).trim() : "";
+
+            
+            const normalizarParaCDU = (codigo) => {
+                return codigo.replace(/:/g, '!'); 
+            };
+
+            const pesoA = normalizarParaCDU(cduA);
+            const pesoB = normalizarParaCDU(cduB);
+
+            if (pesoA < pesoB) return -1;
+            if (pesoA > pesoB) return 1;
+            return 0;
+        });
+
         corpoTabela.innerHTML = "";
         dados.forEach((item) => {
             const tr = document.createElement("tr");
@@ -21,13 +38,13 @@ async function carregarTabela() {
             tr.innerHTML = `
                 <td class="coluna-exemplar">${item.exemplar}</td>
                 <td class="coluna-titulo">${item.titulo}</td>
-                <td class="coluna-classificacao">${item.classificacao}</td>
+                <td class="coluna-classificacao">${item.transform_class}</td>
                 <td>${item.acervo}</td>
                 <td class="coluna-status">${statusTexto}</td>
             `;
             corpoTabela.appendChild(tr);
         });
-        msgStatus.textContent = "Tabela carregada com sucesso.";
+        msgStatus.textContent = "Tabela carregada e ordenada com sucesso.";
     } catch (error) {
         console.error("Erro ao carregar a tabela:", error);
         msgStatus.textContent = "Erro ao carregar a tabela.";
@@ -90,4 +107,90 @@ function formatarData(dataISO) {
     });
 }
 
-carregarTabela();         
+carregarTabela(); 
+
+let cacheUltimoLivro = null; 
+
+const btnSalvar = document.getElementById("btnSalvar");
+const btnInfosAnteriores = document.getElementById("btnInfosAnteriores"); // Novo Botão
+const inputsCadastro = {
+    exemplar: document.getElementById("novoExemplar"),
+    titulo: document.getElementById("novoTitulo"),
+    transform_class: document.getElementById("novoClassificacao"),
+    acervo: document.getElementById("novoAcervo")
+};
+const msgCadastro = document.getElementById("msgCadastro");
+
+btnSalvar.addEventListener("click", async () => {
+
+    const novoLivro = {
+        exemplar: inputsCadastro.exemplar.value.trim(),
+        titulo: inputsCadastro.titulo.value.trim(),
+        transform_class: inputsCadastro.transform_class.value.trim(),
+        acervo: inputsCadastro.acervo.value.trim(),
+        scan: null 
+    };
+
+    if (!novoLivro.exemplar || !novoLivro.titulo || !novoLivro.transform_class) {
+        msgCadastro.textContent = "Preencha Exemplar, Título e Classificação.";
+        msgCadastro.style.color = "orange";
+        return;
+    }
+
+    msgCadastro.textContent = "Salvando...";
+    msgCadastro.style.color = "blue";
+
+    try {
+        const response = await fetch("/api/livros/create", { 
+            method: "POST", 
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(novoLivro)
+        });
+
+        const resultado = await response.json();
+
+        if (response.ok || resultado.sucesso) {
+            msgCadastro.textContent = "Livro cadastrado com sucesso!";
+            msgCadastro.style.color = "green";
+
+            cacheUltimoLivro = {
+                titulo: novoLivro.titulo,
+                transform_class: novoLivro.transform_class,
+                acervo: novoLivro.acervo
+            };
+
+            inputsCadastro.exemplar.value = "";
+            inputsCadastro.titulo.value = "";
+            inputsCadastro.transform_class.value = "";
+            inputsCadastro.acervo.value = "";
+
+            inputsCadastro.exemplar.focus();
+
+            await carregarTabela(); 
+        } else {
+            throw new Error(resultado.error || "Falha ao salvar");
+        }
+    } catch (error) {
+        console.error(error);
+        msgCadastro.textContent = "Erro ao cadastrar: " + error.message;
+        msgCadastro.style.color = "red";
+    }
+});
+
+btnInfosAnteriores.addEventListener("click", () => {
+    if (cacheUltimoLivro) {
+        // Preenche os campos com os dados guardados
+        inputsCadastro.titulo.value = cacheUltimoLivro.titulo;
+        inputsCadastro.transform_class.value = cacheUltimoLivro.transform_class;
+        inputsCadastro.acervo.value = cacheUltimoLivro.acervo;
+
+        inputsCadastro.exemplar.value = "";
+        inputsCadastro.exemplar.focus();
+
+        msgCadastro.textContent = "Dados anteriores carregados.";
+        msgCadastro.style.color = "blue";
+    } else {
+        msgCadastro.textContent = "Nenhum cadastro realizado anteriormente para recuperar.";
+        msgCadastro.style.color = "orange";
+    }
+});

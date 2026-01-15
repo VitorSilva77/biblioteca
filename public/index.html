@@ -21,18 +21,35 @@
                 </tr>
             </thead>
             <tbody id="corpoTabela">
-                <!-- Linhas da tabela carregadas aqui dinamicamente -->
+                <!-- Linhas da tabela -->
             </tbody>
         </table>
     </div>
 
     <div class="painel-input">
-        <h2>Acervo Biblioteca</h2>
-        <p>Bipe o Exemplar:</p>
+        <div class="input-side">
+            <h2>Acervo Biblioteca</h2>
+            <p>Bipe o Exemplar:</p>
 
-        <input type="text" id="inputCodigo"  class="input-box" placeholder="Digite o número do exemplar">
-        <div id="mensagemAcao" class="status-msg">
-            Carregando...
+            <input type="text" id="inputCodigo" class="input-box" placeholder="Digite o número do exemplar">
+            <div id="mensagemAcao" class="status-msg">
+                Aguardando leitura...
+            </div>
+        </div>
+
+        <div class="form-cadastro">
+            <h3>Cadastrar Novo Exemplar</h3>
+
+            <input type="text" id="novoExemplar" class="input-box" placeholder="Nº Exemplar">
+            <input type="text" id="novoTitulo" class="input-box" placeholder="Título da Obra">
+            <input type="text" id="novoClassificacao" class="input-box" placeholder="Classificação (CDU)">
+            <input type="text" id="novoAcervo" class="input-box" placeholder="Nº Acervo">
+            
+            <div class="botoes-acao">
+                <button id="btnSalvar" class="btn-salvar">Salvar Livro</button>
+                <button id="btnInfosAnteriores" class="btn-info">Infos Anteriores</button>
+            </div>
+            <div id="msgCadastro" class="status-msg"></div>
         </div>
     </div>
 </body>

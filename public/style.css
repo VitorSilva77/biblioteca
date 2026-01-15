@@ -17,7 +17,7 @@ body{
 
 .painel-input{
     flex: 1;
-    padding: 30px;
+    padding: 20px;
     background-color: #fff;
     display: flex;
     flex-direction: column;
@@ -85,7 +85,7 @@ tr.baixado td {
 }
 
 .coluna-status {
-    max-width: 40px;
+    max-width: 20px;
 }
 
 .coluna-classificacao {
@@ -94,4 +94,46 @@ tr.baixado td {
 
 .coluna-exemplar {
     max-width: 30px;
+}
+
+.form-cadastro {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-cadastro .input-box {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.botoes-acao {
+    display: flex;
+    gap: 10px; 
+    margin-top: 5px;
+}
+
+.btn-salvar, .btn-info {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    flex: 1; 
+}
+
+.btn-salvar {
+    background-color: #28a745; 
+    color: white;
+}
+.btn-salvar:hover {
+    background-color: #218838;
+}
+
+.btn-info {
+    background-color: #007bff; 
+    color: white;
+}
+.btn-info:hover {
+    background-color: #0069d9;
 }
